@@ -1,6 +1,6 @@
 # Census-Income Classifier
 
-Machine Learning Assignment 2: an imbalanced classification project.
+Machine Learning Project: an imbalanced classification project.
 
 **Question:** does an adult in the US earn **more than $50,000 a year**? About 8.6% of adults do, so the classes are imbalanced (about 10.6 to 1).
 
