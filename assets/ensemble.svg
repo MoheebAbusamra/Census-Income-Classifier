@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 580" width="1280" height="580" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="t">The robot council: four ensembles</title>
+  <desc id="d">Four panels of robots explain Bagging, Random Forest, AdaBoost and Stacking, each with its cross-validated PR-AUC: 0.596, 0.607, 0.617 and 0.619.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0f1f"/>
+      <stop offset="0.6" stop-color="#15123a"/>
+      <stop offset="1" stop-color="#0b2540"/>
+    </linearGradient>
+    <!-- robot, 100 x 136, body colour = currentColor -->
+    <g id="bot">
+      <line x1="50" y1="2" x2="50" y2="16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <circle class="pulse" cx="50" cy="3" r="5.5" fill="#ffffff"/>
+      <rect x="12" y="16" width="76" height="54" rx="16" fill="currentColor"/>
+      <rect x="6" y="34" width="8" height="18" rx="3" fill="currentColor" opacity=".7"/>
+      <rect x="86" y="34" width="8" height="18" rx="3" fill="currentColor" opacity=".7"/>
+      <rect x="22" y="26" width="56" height="34" rx="10" fill="#0d1330"/>
+      <ellipse class="blink" cx="39" cy="41" rx="6" ry="6" fill="#7df9ff"/>
+      <ellipse class="blink" cx="61" cy="41" rx="6" ry="6" fill="#7df9ff"/>
+      <path d="M42 51 Q50 56 58 51" stroke="#7df9ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <rect x="42" y="70" width="16" height="6" fill="currentColor" opacity=".7"/>
+      <rect x="20" y="76" width="60" height="52" rx="14" fill="currentColor"/>
+      <rect x="33" y="88" width="34" height="22" rx="5" fill="#0d1330"/>
+      <circle cx="42" cy="99" r="3.4" fill="#ffc94d"/><circle cx="51" cy="99" r="3.4" fill="#7df9ff"/><circle cx="60" cy="99" r="3.4" fill="#a98bff"/>
+      <rect x="6" y="82" width="12" height="36" rx="6" fill="currentColor" opacity=".7"/>
+      <rect x="82" y="82" width="12" height="36" rx="6" fill="currentColor" opacity=".7"/>
+    </g>
+    <!-- robot with a tree on its head -->
+    <g id="treebot">
+      <path d="M50 -12 L64 8 H36 Z" fill="#2fbf71"/>
+      <path d="M50 -24 L61 -6 H39 Z" fill="#3ddc84"/>
+      <rect x="47" y="8" width="6" height="9" fill="#8a6b3d"/>
+      <rect x="12" y="16" width="76" height="54" rx="16" fill="currentColor"/>
+      <rect x="6" y="34" width="8" height="18" rx="3" fill="currentColor" opacity=".7"/>
+      <rect x="86" y="34" width="8" height="18" rx="3" fill="currentColor" opacity=".7"/>
+      <rect x="22" y="26" width="56" height="34" rx="10" fill="#0d1330"/>
+      <ellipse class="blink" cx="39" cy="41" rx="6" ry="6" fill="#7df9ff"/>
+      <ellipse class="blink" cx="61" cy="41" rx="6" ry="6" fill="#7df9ff"/>
+      <path d="M42 51 Q50 56 58 51" stroke="#7df9ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <rect x="42" y="70" width="16" height="6" fill="currentColor" opacity=".7"/>
+      <rect x="20" y="76" width="60" height="52" rx="14" fill="currentColor"/>
+      <rect x="33" y="88" width="34" height="22" rx="5" fill="#0d1330"/>
+      <path d="M38 104 L44 96 L50 101 L56 93 L62 99" stroke="#3ddc84" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="6" y="82" width="12" height="36" rx="6" fill="currentColor" opacity=".7"/>
+      <rect x="82" y="82" width="12" height="36" rx="6" fill="currentColor" opacity=".7"/>
+    </g>
+    <style>
+      .ui { font-family: 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif; }
+      .say { font-size: 15px; fill: #1a1840; }
+      .name { font-size: 22px; font-weight: 800; fill: #ffffff; }
+      .chip { font-size: 13px; font-weight: 700; }
+      .tiny { font-size: 12px; font-weight: 700; fill: #1a1840; }
+      .pulse { animation: pulse 2.2s ease-in-out infinite; }
+      .blink { animation: blink 5s infinite; transform-box: fill-box; transform-origin: center; }
+      .bob1 { animation: bob 3.2s ease-in-out infinite; }
+      .bob2 { animation: bob 3.2s ease-in-out .5s infinite; }
+      .bob3 { animation: bob 3.2s ease-in-out 1s infinite; }
+      .flow { stroke-dasharray: 5 6; animation: flow 1s linear infinite; }
+      @keyframes pulse { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
+      @keyframes blink { 0%,93%,100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+      @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+      @keyframes flow { to { stroke-dashoffset: -22; } }
+    </style>
+  </defs>
+
+  <rect width="1280" height="580" rx="24" fill="url(#bg)"/>
+  <g class="ui">
+    <text x="48" y="48" font-size="13" font-weight="700" letter-spacing="2.4" fill="#7df9ff">THE ROBOT COUNCIL</text>
+    <text x="48" y="78" font-size="20" font-weight="600" fill="#e8ecff">Four ensembles built from the tuned models: averaging, boosting and stacking.</text>
+  </g>
+
+  <!-- ============ panel 1: Bagging ============ -->
+  <g transform="translate(44 104)">
+    <rect width="280" height="440" rx="20" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.09"/>
+    <g class="ui">
+      <rect x="16" y="16" width="248" height="88" rx="16" fill="#f3f5ff"/>
+      <path d="M128 104 L140 118 L150 104 Z" fill="#f3f5ff"/>
+      <text class="say" x="30" y="44">100 of us, each trained on a</text>
+      <text class="say" x="30" y="66">fresh resample of the rows.</text>
+      <text class="say" x="30" y="88" font-weight="700">Then we average our answers.</text>
+    </g>
+    <g color="#4f8cff">
+      <g class="bob1"><use href="#bot" transform="translate(16 190) scale(.7)"/></g>
+      <g class="bob2"><use href="#bot" transform="translate(105 176) scale(.7)"/></g>
+      <g class="bob3"><use href="#bot" transform="translate(194 190) scale(.7)"/></g>
+    </g>
+    <!-- little score bubbles -->
+    <g class="ui">
+      <rect x="20" y="146" width="50" height="24" rx="12" fill="#cfe0ff"/><text class="tiny" x="45" y="163" text-anchor="middle">0.31</text>
+      <rect x="115" y="132" width="50" height="24" rx="12" fill="#cfe0ff"/><text class="tiny" x="140" y="149" text-anchor="middle">0.28</text>
+      <rect x="210" y="146" width="50" height="24" rx="12" fill="#cfe0ff"/><text class="tiny" x="235" y="163" text-anchor="middle">0.35</text>
+      <text x="140" y="316" text-anchor="middle" font-size="14" font-weight="700" fill="#9fc1ff">average → 0.31</text>
+    </g>
+    <g class="ui">
+      <text class="name" x="140" y="368" text-anchor="middle">Bagging</text>
+      <rect x="70" y="384" width="140" height="30" rx="15" fill="#4f8cff" fill-opacity="0.15" stroke="#4f8cff"/>
+      <text class="chip" x="140" y="404" text-anchor="middle" fill="#cfe0ff">PR-AUC 0.596</text>
+    </g>
+  </g>
+
+  <!-- ============ panel 2: Random Forest ============ -->
+  <g transform="translate(348 104)">
+    <rect width="280" height="440" rx="20" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.09"/>
+    <g class="ui">
+      <rect x="16" y="16" width="248" height="88" rx="16" fill="#f3f5ff"/>
+      <path d="M128 104 L140 118 L150 104 Z" fill="#f3f5ff"/>
+      <text class="say" x="30" y="44">300 trees. Each split only sees</text>
+      <text class="say" x="30" y="66">a few random features, so we</text>
+      <text class="say" x="30" y="88" font-weight="700">disagree in useful ways.</text>
+    </g>
+    <g color="#2aa866">
+      <g class="bob2"><use href="#treebot" transform="translate(16 196) scale(.7)"/></g>
+      <g class="bob3"><use href="#treebot" transform="translate(105 182) scale(.7)"/></g>
+      <g class="bob1"><use href="#treebot" transform="translate(194 196) scale(.7)"/></g>
+    </g>
+    <g class="ui" font-size="12" font-weight="700">
+      <rect x="6" y="148" width="80" height="22" rx="11" fill="#c8f3da"/><text x="46" y="163" text-anchor="middle" fill="#0f3d24">sex, marital</text>
+      <rect x="104" y="128" width="72" height="22" rx="11" fill="#c8f3da"/><text x="140" y="143" text-anchor="middle" fill="#0f3d24">job, weeks</text>
+      <rect x="200" y="148" width="70" height="22" rx="11" fill="#c8f3da"/><text x="235" y="163" text-anchor="middle" fill="#0f3d24">gains, edu</text>
+      <text x="140" y="316" text-anchor="middle" font-size="14" fill="#8ee6b5">different features per split</text>
+    </g>
+    <g class="ui">
+      <text class="name" x="140" y="368" text-anchor="middle">Random Forest</text>
+      <rect x="70" y="384" width="140" height="30" rx="15" fill="#2aa866" fill-opacity="0.15" stroke="#2fbf71"/>
+      <text class="chip" x="140" y="404" text-anchor="middle" fill="#c8f3da">PR-AUC 0.607</text>
+    </g>
+  </g>
+
+  <!-- ============ panel 3: AdaBoost ============ -->
+  <g transform="translate(652 104)">
+    <rect width="280" height="440" rx="20" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.09"/>
+    <g class="ui">
+      <rect x="16" y="16" width="248" height="88" rx="16" fill="#f3f5ff"/>
+      <path d="M128 104 L140 118 L150 104 Z" fill="#f3f5ff"/>
+      <text class="say" x="30" y="44">600 small trees in a row. Each</text>
+      <text class="say" x="30" y="66">one studies the mistakes of</text>
+      <text class="say" x="30" y="88" font-weight="700">the ones before it.</text>
+    </g>
+    <g color="#f59e0b">
+      <g class="bob1"><use href="#bot" transform="translate(12 214) scale(.55)"/></g>
+      <g class="bob2"><use href="#bot" transform="translate(96 196) scale(.65)"/></g>
+      <g class="bob3"><use href="#bot" transform="translate(186 176) scale(.78)"/></g>
+    </g>
+    <g stroke="#ffd27a" stroke-width="2.5" fill="none" stroke-linecap="round">
+      <path class="flow" d="M70 240 H96"/><path d="M90 234 L97 240 L90 246"/>
+      <path class="flow" d="M162 232 H184"/><path d="M178 226 L185 232 L178 238"/>
+    </g>
+    <g class="ui" font-size="12" font-weight="700">
+      <rect x="20" y="168" width="54" height="22" rx="11" fill="#ffe7b8"/><text x="47" y="183" text-anchor="middle" fill="#5a3b00">oops ✗</text>
+      <rect x="104" y="150" width="70" height="22" rx="11" fill="#ffe7b8"/><text x="139" y="165" text-anchor="middle" fill="#5a3b00">fixing it</text>
+      <rect x="196" y="132" width="72" height="22" rx="11" fill="#ffe7b8"/><text x="232" y="147" text-anchor="middle" fill="#5a3b00">got it ✓</text>
+      <text x="140" y="316" text-anchor="middle" font-size="14" fill="#ffd27a">mistakes get more weight</text>
+    </g>
+    <g class="ui">
+      <text class="name" x="140" y="368" text-anchor="middle">AdaBoost</text>
+      <rect x="70" y="384" width="140" height="30" rx="15" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b"/>
+      <text class="chip" x="140" y="404" text-anchor="middle" fill="#ffe7b8">PR-AUC 0.617</text>
+    </g>
+  </g>
+
+  <!-- ============ panel 4: Stacking ============ -->
+  <g transform="translate(956 104)">
+    <rect width="280" height="440" rx="20" fill="#ffffff" fill-opacity="0.04" stroke="#a98bff" stroke-opacity="0.55"/>
+    <g class="ui">
+      <rect x="16" y="16" width="248" height="88" rx="16" fill="#f3f5ff"/>
+      <path d="M128 104 L140 118 L150 104 Z" fill="#f3f5ff"/>
+      <text class="say" x="30" y="44">LR, DT and SVM each give me</text>
+      <text class="say" x="30" y="66">a score. I learn how much</text>
+      <text class="say" x="30" y="88" font-weight="700">to trust each one.</text>
+    </g>
+    <!-- the meta robot -->
+    <g color="#9b7bff" class="bob2"><use href="#bot" transform="translate(98 124) scale(.84)"/></g>
+    <!-- three base robots -->
+    <g class="bob1" color="#4f8cff"><use href="#bot" transform="translate(12 252) scale(.42)"/></g>
+    <g class="bob3" color="#2aa866"><use href="#bot" transform="translate(119 262) scale(.42)"/></g>
+    <g class="bob1" color="#f59e0b"><use href="#bot" transform="translate(226 252) scale(.42)"/></g>
+    <g stroke="#c9b8ff" stroke-width="2.2" fill="none">
+      <path class="flow" d="M56 264 Q80 240 104 226"/>
+      <path class="flow" d="M224 264 Q200 240 178 226"/>
+      <path class="flow" d="M140 258 V236"/>
+    </g>
+    <g class="ui" font-size="11" font-weight="800">
+      <text x="33" y="324" text-anchor="middle" fill="#9fc1ff">LR</text>
+      <text x="140" y="334" text-anchor="middle" fill="#8ee6b5">DT</text>
+      <text x="247" y="324" text-anchor="middle" fill="#ffd27a">SVM</text>
+    </g>
+    <g class="ui">
+      <text class="name" x="140" y="368" text-anchor="middle">Stacking</text>
+      <rect x="62" y="384" width="156" height="30" rx="15" fill="#9b7bff" fill-opacity="0.2" stroke="#ffc94d"/>
+      <text class="chip" x="140" y="404" text-anchor="middle" fill="#ffe7b8">★ PR-AUC 0.619</text>
+    </g>
+  </g>
+
+  <text class="ui" x="640" y="566" text-anchor="middle" font-size="13" fill="#8f9ad0">PR-AUC from 5-fold cross-validation on the training part  ·  one tuned tree = 0.560  ·  random guessing = 0.086</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToyOWVmOThjZC1jNmU4LTQ5NzAtOTdhMy1kYzgxNzAzZTBiZDUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJlbVczUai9qIkjNtb/EiskAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2M2RiNjRhNC1jY2M3LTQ3ZWYtYmZjMi02MGIyY2YxMzBiNDFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoYHLQND7+7xTFwuSiH1LVgQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggLM37DlwoP9AjsILxzmBbOv/VQNwgRmPkYixdWuUDcsCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaGoFZHOgqZ5JV4VTm+68crQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIAD7x9uyeAXN3fPDpIdQEf9Jt2m/YapRfpzAjalzdaehZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTIWZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjI5ZWY5OGNkLWM2ZTgtNDk3MC05N2EzLWRjODE3MDNlMGJkNS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQ1YzI3MTA2LTcxNjAtNDM0ZS1iOGJmLTJjNzFhM2MxNzI0YnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAszfsOXCg/0COwgvHOYFs6/9VA3CBGY+RiLF1a5QNywKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggrDR7VOjehrMytdxsE3A5ImI4RxdistdwAATtQZ0+3iGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggQ8DSnlXnllD138mk86XTsMbuIEKXbhrdehFjVfMYmhx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDG9k2mo//ETHVSQQaR8XfuLikPjjSLxt7+GYc5inOeR+BGysa6v6sUN0iPDYazPruuMvH8sU/qPRs5mIgzasQE=</c2pa:manifest></metadata></svg>

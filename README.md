@@ -1,55 +1,188 @@
-# Census-Income Classifier
+<div align="center">
 
-Machine Learning Project: an imbalanced classification project.
+<img src="assets/banner.svg" alt="Census Income Classifier: a robot scanning a crowd for the 1 in 11 high earners" width="100%">
 
-**Question:** does an adult in the US earn **more than $50,000 a year**? About 8.6% of adults do, so the classes are imbalanced (about 10.6 to 1).
+<br>
 
-**Data:** US Census Bureau, Current Population Survey 1994–1995 (UCI *Census-Income (KDD)*). We use the train file only: 199,523 people, 40 features plus a sampling weight and the target. Column meanings are in [Column-Guide.md](Column-Guide.md).
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![imbalanced-learn](https://img.shields.io/badge/imbalanced--learn-pipeline-7B61FF?style=for-the-badge)
+![mlxtend](https://img.shields.io/badge/mlxtend-SFS%20%7C%20bias--variance-2EA44F?style=for-the-badge)
+![MLflow](https://img.shields.io/badge/MLflow-tracked-0194E2?style=for-the-badge&logo=mlflow&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
 
-## Repository
+**Only 8.6% of US adults in the 1994–95 Census survey earn more than $50k.**<br>
+This project finds them, and judges every model by **what its mistakes cost**, not by accuracy.
 
-```
-Census-Income-Classifier/
-├── Census_Income_Classification.ipynb   # the project notebook
-├── data/
-│   └── census-income.data.gz            # Census train file, compressed (GitHub limits files to 100 MB)
-├── README.md
-└── Column-Guide.md                       # what every column means and what happens to it
-```
+[The problem](#-the-problem) · [Pipeline](#-the-pipeline) · [Models](#-the-models) · [Results](#-results) · [Insights](#-what-the-project-shows) · [Run it](#-run-it-yourself)
 
-pandas reads the `.gz` file directly, so there's no need to unzip it.
+</div>
 
-## How to run
+---
 
-```
-pip install numpy pandas matplotlib seaborn scikit-learn
+## ⚡ At a glance
+
+| | |
+|---|---|
+| 🏆 **Best model** | SVM (RBF kernel), 10 features, random undersampling 1 : 2 |
+| 🎯 **High earners found** | **75%** of them on unseen data (recall 0.747) |
+| ✅ **Contacts that hit** | **44%** (precision 0.442), about 5× the 8.6% base rate |
+| 💸 **Cost of mistakes** | **−56%** vs contacting nobody, **−79%** vs contacting everyone |
+| 📈 **Ranking quality** | ROC-AUC 0.916, PR-AUC 0.622 (random guessing: 0.086) |
+| 🤝 **Honest note** | SVM, Stacking and AdaBoost are practically tied (within 2%). SVM won by a rule fixed *before* the test. |
+
+---
+
+## 🎯 The problem
+
+Imagine a bank that wants to offer a premium product to high earners. It has census-style information about people (age, education, job, weeks worked, investment income…) and must decide **whom to contact**.
+
+- **The classes are imbalanced:** only 1 adult in 11 earns more than $50k. A "model" that says *nobody* is a high earner is right 91.4% of the time, and is completely useless.
+- **The two mistakes don't cost the same.** A missed high earner (a lost sale) is assumed to cost **5×** a wasted contact. So every model is judged by **cost = 5 × missed + 1 × false alarm**, ranked by **PR-AUC**, and accuracy is only a warning sign.
+
+---
+
+## 🔧 The pipeline
+
+<img src="assets/pipeline.svg" alt="The seven stages: raw data, clean, cluster, balance, tune and select, ensemble, cut-off and test" width="100%">
+
+| # | Stage | What happens | Why |
+|:-:|---|---|---|
+| 1 | **Split** | Stratified 80 / 20 split of the official *train* file (the official test file is never used). | Every decision is made on the training part; the test part is touched **once**, at the end. |
+| 2 | **Clean** | Adults only, drop columns recorded in only one survey year, near-constant columns and redundant pairs (Cramér's V / correlation ≥ 0.7). Every rule is backed by evidence. | 40 raw features → **21** clean ones, no leakage. |
+| 3 | **Cluster** | KMeans (k = 6, chosen by silhouette) on the numeric features gives a `segment` feature: *capital gains, capital losses, dividends, salaried, hourly paid, not working*. | The segments' high-income rates range from 0.7% to 33%, and all three models later **chose** this feature. |
+| 4 | **Balance** | Class weights, random undersampling and SMOTE-NC compared inside the pipeline, on training folds only. | **Undersampling 1 : 2** gave the lowest cost for every model (up to −36%). |
+| 5 | **Tune & select** | Grid search → forward / backward feature selection (SFS / SBS, one-standard-error rule) → grid search again. Validation and learning curves for every model. | Each model gets the settings *and* the features that suit it. Every run is logged to **MLflow**. |
+| 6 | **Ensemble** | Bagging, Random Forest, AdaBoost and Stacking, built from the tuned models and tuned again. A bias–variance decomposition shows *why* they help. | Averaging removed **97%** of a single tree's variance. |
+| 7 | **Cut-off & test** | Each model's cheapest cut-off is found on out-of-fold scores, the winner is fixed, and then all 7 models are scored on the test part once. | The test confirms the choice instead of making it. |
+
+---
+
+## 🤖 The models
+
+**Three base models**, each tuned and given its own features:
+
+| Model | How it decides | Tuned settings | Features | PR-AUC (CV) |
+|---|---|---|:-:|:-:|
+| **Logistic Regression** | Weighted sum of the features → S-curve → probability | C = 10, L1 penalty | 12 | 0.600 |
+| **Decision Tree** | A chain of yes/no questions | entropy, no depth limit, ≥ 50 people per leaf | 10 | 0.560 |
+| **SVM** (`SVC`, RBF) | The widest-margin curved boundary between the classes | C = 10, gamma = 0.01 | 10 | 0.608 |
+
+**Four ensembles** built on top of them:
+
+<img src="assets/ensemble.svg" alt="Four robot panels explaining Bagging, Random Forest, AdaBoost and Stacking" width="100%">
+
+---
+
+## 📊 Results
+
+<img src="assets/results.svg" alt="Test cost by model: SVM 5,468 is the lowest; the dummy has the highest accuracy but costs 12,375" width="100%">
+
+<details>
+<summary><b>Full test table (tuned cut-off)</b></summary>
+
+<br>
+
+| Model | PR-AUC | ROC-AUC | Recall | Precision | Accuracy | Cost |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| ⭐ **SVM** | 0.622 | 0.916 | 0.747 | 0.442 | 0.897 | **5,468** |
+| Stacking | 0.632 | **0.924** | 0.731 | 0.457 | 0.902 | 5,475 |
+| AdaBoost | **0.637** | 0.923 | 0.724 | 0.455 | 0.902 | 5,567 |
+| Random Forest | 0.624 | 0.922 | 0.709 | **0.465** | **0.905** | 5,618 |
+| Logistic Regression | 0.603 | 0.922 | **0.761** | 0.412 | 0.886 | 5,648 |
+| Bagging | 0.610 | 0.917 | 0.728 | 0.429 | 0.893 | 5,767 |
+| Decision Tree | 0.574 | 0.909 | 0.685 | 0.445 | 0.899 | 6,015 |
+| *Contact nobody (dummy)* | – | – | 0.000 | – | 0.914 | 12,375 |
+| *Contact everyone* | – | – | 1.000 | 0.086 | 0.086 | 26,303 |
+
+The test scores are slightly **better** than the training part's out-of-fold scores for every model, so nothing was overfitted to the training part.
+
+</details>
+
+<details>
+<summary><b>What if a missed high earner doesn't cost exactly 5×?</b></summary>
+
+<br>
+
+Only the cut-off is re-chosen (on the training part); the models stay the same.
+
+| Cost ratio (miss : false alarm) | SVM cut-off | People contacted | Recall | Precision | Cheapest model on test |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1 : 1 | 1.138 | 1,474 | 0.42 | 0.70 | AdaBoost |
+| 2 : 1 | 0.709 | 2,252 | 0.55 | 0.61 | AdaBoost |
+| 3 : 1 | 0.412 | 2,945 | 0.63 | 0.53 | Stacking |
+| **5 : 1** | **0.007** | **4,181** | **0.75** | **0.44** | **SVM** |
+| 10 : 1 | −0.574 | 6,509 | 0.86 | 0.33 | Stacking |
+
+**Stacking is first or second at every ratio**, which makes it the safest choice when the real cost ratio is unknown.
+
+</details>
+
+---
+
+## 💡 What the project shows
+
+1. **Handling the imbalance mattered more than the choice of model.** Undersampling cut the cost by up to 36%. Tuning, feature selection and ensembles then added at most about 0.015 PR-AUC to the strong models.
+2. **Accuracy lies on imbalanced data.** The dummy that contacts nobody has the *highest* accuracy (91.4%) and finds nobody.
+3. **Undersampling quietly moves the threshold.** With 1 : 2 undersampling, a score of 0.5 corresponds to a real chance of about 1/6, which is exactly the cost-optimal cut-off for a 5 : 1 cost. Tuning the cut-off confirmed the default rather than beating it. It pays off as soon as the ratio changes (−37% at 1 : 1).
+4. **Ensembles fix variance, not bias.** Bagging removed 97% of the tree's variance. Logistic Regression has almost no variance to remove, so its limit is its straight-line boundary.
+5. **Unsupervised features can help supervised models.** The KMeans `segment` (the kind of income a person has) was chosen by all three models' feature selection.
+6. **Leaves beat depth for trees.** Requiring ≥ 50 people per leaf took the tree from PR-AUC 0.242 to 0.560; a depth limit wasn't even needed.
+
+---
+
+## 🚀 Run it yourself
+
+```bash
+git clone https://github.com/MoheebAbusamra/Census-Income-Classifier.git
+cd Census-Income-Classifier
+pip install -r requirements.txt
 jupyter notebook Census_Income_Classification.ipynb
 ```
 
-Run all cells from the top. Tested with Python 3.13, pandas 3.0 and scikit-learn 1.9.
+- Run all cells from the top. The data (`data/census-income.data.gz`) is read directly by pandas, with no unzipping needed.
+- Tuning, feature selection and Stacking train many SVMs, so the full notebook takes a while on a laptop CPU.
+- **Experiment tracking:** every grid-search run is logged to a local `mlruns/` folder (git-ignored). To browse it:
 
-## Progress
+  ```bash
+  mlflow ui --backend-store-uri ./mlruns
+  ```
 
-| Section | Content | Task | Status |
-|---|---|---|---|
-| 1 | Data: load, stratified split, cleaning with evidence (rules A–F) | 1 | ✅ |
-| 2 | Data description: feature types, missing values, outliers, target | 1 | ✅ |
-| 3 | Clustering: KMeans segments as a candidate feature | 2 | ✅ |
-| 4 | Base models (LR, DT, SVM) and the accuracy trap | 3, 7 | ⏳ |
-| 5 | Imbalance handling | 6 | ⏳ |
-| 6 | Feature selection and tuning | 3, 4 | ⏳ |
-| 7 | Ensembles (Bagging, Random Forest, AdaBoost, Stacking) | 3, 4 | ⏳ |
-| 8 | Bias and variance | 5 | ⏳ |
-| 9 | Test results | 6, 7 | ⏳ |
+  If MLflow refuses the local file store, set `MLFLOW_ALLOW_FILE_STORE=true` first, as the notebook does.
 
-## Key facts so far
+---
 
-- **Split:** stratified 80/20 on the train file; the official test file is never used. Every decision uses the training part only.
-- **After cleaning:** 114,753 training rows and 28,778 test rows, **21 features** (8 numeric, 12 categorical, 1 binary), 8.63% positive.
-- **Missing values:** `country_self` 2.07%, `hispanic_origin` 0.47%. "Not in universe" means "doesn't apply", not missing.
-- **Duplicates are kept:** they are different people with identical answers, not repeated records.
-- **Clustering:** 6 KMeans segments with high-income rates from 0.7% (not working) to 33% (capital gains).
+## 📁 Repository
 
-## Source
+```
+Census-Income-Classifier/
+├── Census_Income_Classification.ipynb   # the whole project, sections 1–9
+├── Column-Guide.md                       # all 42 columns: meaning, kept or removed, and why
+├── data/
+│   └── census-income.data.gz            # the Census train file, compressed
+├── assets/                               # README graphics
+├── requirements.txt
+└── README.md
+```
 
-Census-Income (KDD) [Dataset]. (2000). UCI Machine Learning Repository. https://doi.org/10.24432/C5N30T
+---
+
+## ⚠️ Limitations
+
+- **Old data:** 1994–95 incomes. The project demonstrates the *method*, not a model for today.
+- **The 5 : 1 cost is an assumption.** The cost-ratio check shows how the choices shift with it.
+- **Grid edges:** SVM's C = 10 and AdaBoost's best settings are the largest values tried; they were capped for run time.
+- **SVM's features were selected on a 20,000-row sample**, for run time.
+- **Scores are rankings, not probabilities:** undersampling inflates them (0.5 ≈ a real chance of 0.17). They would need recalibrating before being used as probabilities.
+- **A noise floor:** identical profiles sometimes have different incomes, so part of the error can't be removed by any model.
+
+---
+
+## 📚 Data & credits
+
+**Census-Income (KDD)** [Dataset]. (2000). UCI Machine Learning Repository. https://doi.org/10.24432/C5N30T<br>
+US Census Bureau Current Population Survey, 1994 and 1995. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+<div align="center">
+<sub>Built with scikit-learn, imbalanced-learn, mlxtend and MLflow · graphics hand-made in SVG 🤖</sub>
+</div>
