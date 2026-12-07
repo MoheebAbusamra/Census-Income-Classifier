@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Census Income Classifier: a robot scanning a crowd for the 1 in 11 high earners" width="100%">
+<img src="assets/banner.svg" alt="Census Income Classifier: a robot scanning a crowd for the 1 in 12 high earners" width="100%">
 
 <br>
 
@@ -41,7 +41,7 @@ This project finds them, and judges every model by **what its mistakes cost**, n
 
 Imagine a bank that wants to offer a premium product to high earners. It has census-style information about people (age, education, job, weeks worked, investment income…) and must decide **whom to contact**.
 
-- **The classes are imbalanced:** only 1 adult in 11 earns more than $50k. A "model" that says *nobody* is a high earner is right 91.4% of the time, and is completely useless.
+- **The classes are imbalanced:** only about 1 adult in 12 earns more than $50k. A "model" that says *nobody* is a high earner is right 91.4% of the time, and is completely useless.
 - **The two mistakes don't cost the same.** A missed high earner (a lost sale) is assumed to cost **5×** a wasted contact. So every model is judged by **cost = 5 × missed + 1 × false alarm**, ranked by **PR-AUC**, and accuracy is only a warning sign.
 
 ---
@@ -59,7 +59,7 @@ Imagine a bank that wants to offer a premium product to high earners. It has cen
 | 3 | **Cluster** | KMeans (k = 6, chosen by silhouette) on the numeric features gives a `segment` feature: *capital gains, capital losses, dividends, salaried, hourly paid, not working*. | The segments' high-income rates range from 0.7% to 33%, and all three models later **chose** this feature. |
 | 4 | **Balance** | Class weights, random undersampling and SMOTE-NC compared inside the pipeline, on training folds only. | **Undersampling 1 : 2** gave the lowest cost for every model (up to −36%). |
 | 5 | **Tune & select** | Grid search → forward / backward feature selection (SFS / SBS, one-standard-error rule) → grid search again. Validation and learning curves for every model. | Each model gets the settings *and* the features that suit it. Every run is logged to **MLflow**. |
-| 6 | **Ensemble** | Bagging, Random Forest, AdaBoost and Stacking, built from the tuned models and tuned again. A bias-variance decomposition shows *why* they help. | Averaging removed **97%** of a single tree's variance. |
+| 6 | **Ensemble** | Bagging, Random Forest, AdaBoost and Stacking, built from the tuned models and tuned again. A bias-variance decomposition shows *why* they help. | Averaging removed about **96%** of a single tree's variance. |
 | 7 | **Cut-off & test** | Each model's cheapest cut-off is found on out-of-fold scores, the winner is fixed, and then all 7 models are scored on the test part once. | The test confirms the choice instead of making it. |
 
 ---
@@ -137,7 +137,7 @@ Only the cut-off is re-chosen (on the training part); the models stay the same.
 1. **Handling the imbalance mattered more than the choice of model.** Undersampling cut the cost by up to 36%. Tuning, feature selection and ensembles then added at most about 0.015 PR-AUC to the strong models.
 2. **Accuracy lies on imbalanced data.** The dummy that contacts nobody has the *highest* accuracy (91.4%) and finds nobody.
 3. **Undersampling quietly moves the threshold.** With 1 : 2 undersampling, a score of 0.5 corresponds to a real chance of about 1/6, which is exactly the cost-optimal cut-off for a 5 : 1 cost. Tuning the cut-off confirmed the default rather than beating it. It pays off as soon as the ratio changes (−37% at 1 : 1).
-4. **Ensembles fix variance, not bias.** Bagging removed 97% of the tree's variance. Logistic Regression has almost no variance to remove, so its limit is its straight-line boundary.
+4. **Ensembles fix variance, not bias.** Bagging removed about 96% of the tree's variance. Logistic Regression has almost no variance to remove, so its limit is its straight-line boundary.
 5. **Unsupervised features can help supervised models.** The KMeans `segment` (the kind of income a person has) was chosen by all three models' feature selection.
 6. **Leaves beat depth for trees.** Requiring ≥ 50 people per leaf took the tree from PR-AUC 0.242 to 0.560; a depth limit wasn't even needed.
 
